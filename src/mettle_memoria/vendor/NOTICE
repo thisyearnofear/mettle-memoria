@@ -1,0 +1,4 @@
+receipts.py is vendored verbatim from https://github.com/thervee/memoria
+(MIT licensed, copyright the Memoria authors). It verifies Memoria memory
+receipts offline — Ed25519 content signature, EIP-712 wallet signature,
+Merkle proof, and the on-chain anchor — without trusting or calling Memoria.
