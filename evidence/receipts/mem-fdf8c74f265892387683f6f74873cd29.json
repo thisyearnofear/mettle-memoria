@@ -1,0 +1,35 @@
+{
+  "anchor": null,
+  "content_sha256": "fe5a0df1227c285b5242fcd5d2a73c560bf02d970fe5829754f57866e2995a1d",
+  "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain.",
+  "leaf": {
+    "data": {
+      "at": "2026-12-23T03:03:50+00:00",
+      "content_sha256": "fe5a0df1227c285b5242fcd5d2a73c560bf02d970fe5829754f57866e2995a1d",
+      "kind": "version",
+      "memory_id": "mem-fdf8c74f265892387683f6f74873cd29",
+      "seq": null,
+      "server_signature": "arjtrpr7kanyayk9oh0tucty0fova3u-oa9ui-ubnhb6vyn7ikuov-sv-349fonzgbrrdoqissnnqampgggcbq",
+      "v": 1,
+      "version": 1,
+      "wallet_signature": ""
+    },
+    "hash": null,
+    "salt": "0x360f4167543211d10277e345abd0a40673e6e3e6711eecd2928644b2e5a885da"
+  },
+  "memory_id": "mem-fdf8c74f265892387683f6f74873cd29",
+  "receipt_version": 1,
+  "server_signature": {
+    "algorithm": "ed25519",
+    "public_key": "2SGgDB3IDaj2IJ1Ba3dy4Zd_13P40LkNq124ibQYiBs",
+    "signature": "ARjtRPr7KANyAyK9oh0TucTY0FOVA3u-Oa9Ui-uBnHB6VyN7IKuOv-sv-349FOnZGBrRDoqiSsnNQaMpGGgCBQ",
+    "signed_at": "2026-12-23T03:03:50+00:00",
+    "signed_by": "persidian/main"
+  },
+  "signed_content": "memoria-memory-v1|{\"account\":\"persidian\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-23T03:03:50+00:00\",\"id\":\"mem-fdf8c74f265892387683f6f74873cd29\",\"note\":\"Dana will push the above-band cash ask to the VP once the March team-health metrics arrive.\",\"project\":\"mettle-memoria\",\"reason\":\"Conditional commitment stated in the debrief: metrics first, then Dana pushes.\",\"source\":\"mettle-memoria demo debrief (synthetic)\",\"topic\":\"counterparts/dana-whitfield--meridianlabs\",\"updated_at\":null,\"updated_by\":null}",
+  "status": "waiting_for_batch",
+  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "type": "memoria-receipt",
+  "version": 1,
+  "wallet_signature": null
+}

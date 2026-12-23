@@ -1,0 +1,15 @@
+NOTE: verbatim output of the first cross-run test execution (2026-12-23 ~03:10 UTC).
+The account's free actions were exhausted by a duplicate capture re-run later;
+this transcript is from the run that passed.
+
+============================= test session starts ==============================
+platform darwin -- Python 3.12.16, pytest-9.2.0, pluggy-1.7.0 -- /Users/udingethe/Dev/hackathons/mettle-memoria/.venv/bin/python
+cachedir: .pytest_cache
+rootdir: /Users/udingethe/Dev/hackathons/mettle-memoria
+configfile: pyproject.toml
+plugins: langsmith-0.18.2, anyio-4.16.0
+collecting ... collected 1 item
+
+tests/test_cross_run.py::test_save_in_one_process_recall_in_another PASSED [100%]
+
+============================== 1 passed in 34.52s ==============================

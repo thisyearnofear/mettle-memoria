@@ -1,0 +1,33 @@
+{
+  "counterpart": "Dana Whitfield",
+  "memories": [
+    {
+      "memory_id": "mem-125204f6d2a7f883c929760737cb3875",
+      "receipt_file": "/Users/udingethe/Dev/hackathons/mettle-memoria/evidence/receipts/mem-125204f6d2a7f883c929760737cb3875.json"
+    },
+    {
+      "memory_id": "mem-86a5ca845f2061c670c8419fe6a038aa",
+      "receipt_file": "/Users/udingethe/Dev/hackathons/mettle-memoria/evidence/receipts/mem-86a5ca845f2061c670c8419fe6a038aa.json"
+    },
+    {
+      "memory_id": "mem-dd3a39c4958188467107bfa8b377f368",
+      "receipt_file": "/Users/udingethe/Dev/hackathons/mettle-memoria/evidence/receipts/mem-dd3a39c4958188467107bfa8b377f368.json"
+    },
+    {
+      "memory_id": "mem-d809e0899cd6da125a2182524a771e89",
+      "receipt_file": "/Users/udingethe/Dev/hackathons/mettle-memoria/evidence/receipts/mem-d809e0899cd6da125a2182524a771e89.json"
+    },
+    {
+      "memory_id": "mem-74ad76228a3e4f449a834fbab7a9e967",
+      "receipt_file": "/Users/udingethe/Dev/hackathons/mettle-memoria/evidence/receipts/mem-74ad76228a3e4f449a834fbab7a9e967.json"
+    },
+    {
+      "memory_id": "mem-b7ee048f125af81d39c215f7c4186554",
+      "receipt_file": "/Users/udingethe/Dev/hackathons/mettle-memoria/evidence/receipts/mem-b7ee048f125af81d39c215f7c4186554.json"
+    }
+  ],
+  "project": "mettle-memoria",
+  "saved_at_unix": 1797995213,
+  "session": "debrief",
+  "topic": "counterparts/dana-whitfield--meridianlabs"
+}

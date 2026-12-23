@@ -1,0 +1,35 @@
+{
+  "anchor": null,
+  "content_sha256": "c68e7a8379b0835a2096392620e7a8eb88dd740aa8049441e2b3cf7af6315a81",
+  "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain.",
+  "leaf": {
+    "data": {
+      "at": "2026-12-23T03:06:50+00:00",
+      "content_sha256": "c68e7a8379b0835a2096392620e7a8eb88dd740aa8049441e2b3cf7af6315a81",
+      "kind": "version",
+      "memory_id": "mem-d809e0899cd6da125a2182524a771e89",
+      "seq": null,
+      "server_signature": "qw1hh9zxlmjim2gsocspu2d7yyptrddkas2k7xbc5tvra6vd60ts2cbc29mtvchyrbc_wmwbblzkz7y5omovcq",
+      "v": 1,
+      "version": 1,
+      "wallet_signature": ""
+    },
+    "hash": null,
+    "salt": "0x5d7754e0102d365f039cdbae386cfef5eca416f002949168566b06f4c716feac"
+  },
+  "memory_id": "mem-d809e0899cd6da125a2182524a771e89",
+  "receipt_version": 1,
+  "server_signature": {
+    "algorithm": "ed25519",
+    "public_key": "2SGgDB3IDaj2IJ1Ba3dy4Zd_13P40LkNq124ibQYiBs",
+    "signature": "qW1Hh9zxlMjIm2GsoCSpU2D7YYptrdDKas2K7xbC5TvRA6vd60TS2cbC29mtvchyrbc_wMWBbLZkZ7Y5OmoVCQ",
+    "signed_at": "2026-12-23T03:06:50+00:00",
+    "signed_by": "persidian/main"
+  },
+  "signed_content": "memoria-memory-v1|{\"account\":\"persidian\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-23T03:06:50+00:00\",\"id\":\"mem-d809e0899cd6da125a2182524a771e89\",\"note\":\"Anything above band needs VP sign-off before the compensation cycle closes on the 15th.\",\"project\":\"mettle-memoria\",\"reason\":\"Process constraint stated by Dana.\",\"source\":\"mettle-memoria demo debrief (synthetic)\",\"topic\":\"counterparts/dana-whitfield--meridianlabs\",\"updated_at\":null,\"updated_by\":null}",
+  "status": "waiting_for_batch",
+  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "type": "memoria-receipt",
+  "version": 1,
+  "wallet_signature": null
+}

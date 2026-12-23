@@ -1,0 +1,35 @@
+{
+  "anchor": null,
+  "content_sha256": "e2fb00f583057fc257b6423da3dedc317969e7f9d8ec9a291a71a0e304cdd1ba",
+  "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain.",
+  "leaf": {
+    "data": {
+      "at": "2026-12-23T03:06:48+00:00",
+      "content_sha256": "e2fb00f583057fc257b6423da3dedc317969e7f9d8ec9a291a71a0e304cdd1ba",
+      "kind": "version",
+      "memory_id": "mem-125204f6d2a7f883c929760737cb3875",
+      "seq": null,
+      "server_signature": "2m9fci-3i1mctqi4dajhusxr2q-_aj6tpug2oo6g6pevmvoyzsiupe9swm7nefvl7c9o3o9hr6wwy_aioehcdg",
+      "v": 1,
+      "version": 1,
+      "wallet_signature": ""
+    },
+    "hash": null,
+    "salt": "0x049e8c9ef255d29e170ad13e4a166438a0de86eaefda26caf09aa68f7968d774"
+  },
+  "memory_id": "mem-125204f6d2a7f883c929760737cb3875",
+  "receipt_version": 1,
+  "server_signature": {
+    "algorithm": "ed25519",
+    "public_key": "2SGgDB3IDaj2IJ1Ba3dy4Zd_13P40LkNq124ibQYiBs",
+    "signature": "2m9fCI-3I1Mctqi4dAJHUsxR2q-_aj6tPUG2OO6g6PevMvoYZsIUpE9SwM7nEfvl7c9o3O9hr6wWy_aIOEhcDg",
+    "signed_at": "2026-12-23T03:06:48+00:00",
+    "signed_by": "persidian/main"
+  },
+  "signed_content": "memoria-memory-v1|{\"account\":\"persidian\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-23T03:06:48+00:00\",\"id\":\"mem-125204f6d2a7f883c929760737cb3875\",\"note\":\"Dana committed to send the leveling rubric by Friday \u2014 promised since March.\",\"project\":\"mettle-memoria\",\"reason\":\"Stated directly by Dana in the debrief transcript.\",\"source\":\"mettle-memoria demo debrief (synthetic)\",\"topic\":\"counterparts/dana-whitfield--meridianlabs\",\"updated_at\":null,\"updated_by\":null}",
+  "status": "waiting_for_batch",
+  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "type": "memoria-receipt",
+  "version": 1,
+  "wallet_signature": null
+}

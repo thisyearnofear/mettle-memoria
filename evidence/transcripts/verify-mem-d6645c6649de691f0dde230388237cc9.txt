@@ -1,0 +1,3 @@
+ok    content   sha256 18908498c2fb69db6754c3907b1080e6194eb662d747b16a0576ea373b493a9e, memory mem-d6645c6649de691f0dde230388237cc9
+ok    memoria   signed for persidian/main with public key 2SGgDB3IDaj2IJ1Ba3dy4Zd_13P40LkNq124ibQYiBs
+Every check passed. Not checked: the leaf hash, proof and chain (waiting for the hourly batch: fetch the receipt again with get_receipt).

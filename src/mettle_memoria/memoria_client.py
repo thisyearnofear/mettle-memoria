@@ -31,6 +31,12 @@ class MemoriaConfig:
 
     @classmethod
     def from_env(cls) -> "MemoriaConfig":
+        try:
+            from dotenv import load_dotenv
+
+            load_dotenv()
+        except ImportError:
+            pass
         url = os.environ.get("MEMORIA_URL", DEFAULT_URL).rstrip("/")
         key = os.environ.get("MEMORIA_API_KEY", "").strip()
         if not key:
