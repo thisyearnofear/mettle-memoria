@@ -32,7 +32,7 @@ memoria-agent receipt verify evidence/receipts/mem-xxxxxxxx.json
 ## Quickstart
 
 ```bash
-git clone <repo-url> && cd mettle-memoria
+git clone https://github.com/thisyearnofear/mettle-memoria.git && cd mettle-memoria
 uv venv && uv pip install -e ".[dev]"
 
 # 1. Get a Memoria API key: sign up at https://www.memoriaagent.site
@@ -73,6 +73,29 @@ tools = memory.tools()   # memoria_save, memoria_recall, memoria_receipt
 ```
 
 `src/mettle_memoria/memoria_client.py` underneath is a thin async wrapper over the official `mcp` Python client, speaking streamable HTTP to `https://www.memoriaagent.site/mcp` with a bearer key. The demo graphs in `src/mettle_memoria/graphs.py` show both nodes calling the sync facade directly and how receipts are collected per save.
+
+## Verified evidence
+
+The `evidence/` directory is the proof chain, committed rather than described:
+
+- `evidence/receipts/` — 18 signed memory receipts from live runs against the
+  production service, each refetched after the hourly anchor batch. Every one
+  passes **every** offline check with the official CLI: content SHA-256,
+  Memoria's Ed25519 signature, the Merkle leaf and proof up to the batch root,
+  and the `Anchored` transaction on Robinhood Chain (batch 7, anchor contract
+  `0x5448de534d32f4db91cbada42b6971290e9298aa`).
+- `evidence/transcripts/verify-*.txt` — the verbatim `memoria-agent receipt
+  verify` output per receipt.
+- `evidence/transcripts/pytest-cross-run.txt` — the passing two-process test
+  run (save in session 1, recall in a fresh session 2, offline receipt
+  verification).
+- `evidence/session1-manifest.json`, `evidence/session2-recall.json` — the
+  memory ids saved in session 1 and what the fresh process recalled.
+
+Reproduce any of it: `memoria-agent receipt verify evidence/receipts/<id>.json`.
+macOS note: the Python verifier needs certifi's root bundle for the chain RPC
+(`export SSL_CERT_FILE=$(python -m certifi)`); the npm CLI verifier is
+unaffected.
 
 ## Layout
 
