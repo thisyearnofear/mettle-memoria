@@ -1,5 +1,47 @@
 {
-  "anchor": null,
+  "anchor": {
+    "batch": 7,
+    "count": 18,
+    "first_seq": 106,
+    "index": 15,
+    "last_seq": 123,
+    "posts": [
+      {
+        "block": 144616428,
+        "chain_id": 4663,
+        "contract": "0x5448de534d32f4db91cbada42b6971290e9298aa",
+        "explorer": "https://robinhoodchain.blockscout.com/tx/0x613d68e954954cf5ff5e7f8e5aadfed616788a8aaf2a7f000ddd69f7ff382243",
+        "label": "Robinhood Chain",
+        "network": "robinhood",
+        "status": "posted",
+        "tx": "0x613d68e954954cf5ff5e7f8e5aadfed616788a8aaf2a7f000ddd69f7ff382243"
+      }
+    ],
+    "previous_root": "0xc439b785db2f184610f8fddc1282b8ebff01595d6e9d7c99c1018520fdbb1557",
+    "proof": [
+      {
+        "hash": "0x9f911c52d442078a066ad23fe5de01ed9c466deffb71ccb8157bbd51340b3716",
+        "side": "left"
+      },
+      {
+        "hash": "0xe8ff914ef3ff6c20d9532d328b25a1e5349b0d2c7a76175ff8f100c05a222006",
+        "side": "left"
+      },
+      {
+        "hash": "0xd48c3894b2b8c78d6680499772f07629cda85de669a0c116dadd4877f9b691a5",
+        "side": "left"
+      },
+      {
+        "hash": "0xafe00187ea3d327ef5c36349a689ae5ad71f999514055d687869d2a87df01932",
+        "side": "left"
+      },
+      {
+        "hash": "0xf9957ed84d78b844798d81b1d7e9322b7ff48aba5ba3f014aab22141a052699a",
+        "side": "right"
+      }
+    ],
+    "root": "0xc35f33ed1ca89162d92ae33a12e1300aa8f01e646855563ef7c4c10068a2c889"
+  },
   "content_sha256": "c68e7a8379b0835a2096392620e7a8eb88dd740aa8049441e2b3cf7af6315a81",
   "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain.",
   "leaf": {
@@ -8,13 +50,13 @@
       "content_sha256": "c68e7a8379b0835a2096392620e7a8eb88dd740aa8049441e2b3cf7af6315a81",
       "kind": "version",
       "memory_id": "mem-d809e0899cd6da125a2182524a771e89",
-      "seq": null,
+      "seq": 121,
       "server_signature": "qw1hh9zxlmjim2gsocspu2d7yyptrddkas2k7xbc5tvra6vd60ts2cbc29mtvchyrbc_wmwbblzkz7y5omovcq",
       "v": 1,
       "version": 1,
       "wallet_signature": ""
     },
-    "hash": null,
+    "hash": "0xae48a2b2e962a8acaf2398ebd4e36cd0a1dec5a8d01c37d1e1f29f706e1a56f5",
     "salt": "0x5d7754e0102d365f039cdbae386cfef5eca416f002949168566b06f4c716feac"
   },
   "memory_id": "mem-d809e0899cd6da125a2182524a771e89",
@@ -27,8 +69,8 @@
     "signed_by": "persidian/main"
   },
   "signed_content": "memoria-memory-v1|{\"account\":\"persidian\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-23T03:06:50+00:00\",\"id\":\"mem-d809e0899cd6da125a2182524a771e89\",\"note\":\"Anything above band needs VP sign-off before the compensation cycle closes on the 15th.\",\"project\":\"mettle-memoria\",\"reason\":\"Process constraint stated by Dana.\",\"source\":\"mettle-memoria demo debrief (synthetic)\",\"topic\":\"counterparts/dana-whitfield--meridianlabs\",\"updated_at\":null,\"updated_by\":null}",
-  "status": "waiting_for_batch",
-  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "status": "anchored",
+  "status_detail": "On chain: the batch's Merkle root is posted in the transaction below.",
   "type": "memoria-receipt",
   "version": 1,
   "wallet_signature": null

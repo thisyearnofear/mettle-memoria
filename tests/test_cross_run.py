@@ -24,6 +24,15 @@ from pathlib import Path
 
 import pytest
 
+# macOS Python often lacks root certs for urllib; point the vendored verifier
+# at certifi's bundle so the chain check can reach the Robinhood Chain RPC.
+try:
+    import certifi
+
+    os.environ.setdefault("SSL_CERT_FILE", certifi.where())
+except ImportError:
+    pass
+
 REPO = Path(__file__).resolve().parent.parent
 EVIDENCE = REPO / "evidence"
 VENV_PY = REPO / ".venv" / "bin" / "python"

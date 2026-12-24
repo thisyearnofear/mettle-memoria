@@ -1,0 +1,6 @@
+ok    content   sha256 e3e2d94f33461ccdf3c9d3828258d5d1156844f994bde400f58407882b8171f3, memory mem-74ad76228a3e4f449a834fbab7a9e967
+ok    memoria   signed for persidian/main with public key 2SGgDB3IDaj2IJ1Ba3dy4Zd_13P40LkNq124ibQYiBs
+ok    leaf      leaf 0xc1ea5a10225ab78c23d40f854979a5d05b21b5153c93ad1c4c7209927b7d3bc0 (sequence 122)
+ok    proof     leads to root 0xc35f33ed1ca89162d92ae33a12e1300aa8f01e646855563ef7c4c10068a2c889 of batch 7
+ok    chain (Robinhood Chain)  transaction 0x613d68e954954cf5ff5e7f8e5aadfed616788a8aaf2a7f000ddd69f7ff382243 posted batch 7 with this root to 0x5448de534d32f4db91cbada42b6971290e9298aa
+Every check passed.

@@ -1,5 +1,35 @@
 {
-  "anchor": null,
+  "anchor": {
+    "batch": 7,
+    "count": 18,
+    "first_seq": 106,
+    "index": 17,
+    "last_seq": 123,
+    "posts": [
+      {
+        "block": 144616428,
+        "chain_id": 4663,
+        "contract": "0x5448de534d32f4db91cbada42b6971290e9298aa",
+        "explorer": "https://robinhoodchain.blockscout.com/tx/0x613d68e954954cf5ff5e7f8e5aadfed616788a8aaf2a7f000ddd69f7ff382243",
+        "label": "Robinhood Chain",
+        "network": "robinhood",
+        "status": "posted",
+        "tx": "0x613d68e954954cf5ff5e7f8e5aadfed616788a8aaf2a7f000ddd69f7ff382243"
+      }
+    ],
+    "previous_root": "0xc439b785db2f184610f8fddc1282b8ebff01595d6e9d7c99c1018520fdbb1557",
+    "proof": [
+      {
+        "hash": "0xc1ea5a10225ab78c23d40f854979a5d05b21b5153c93ad1c4c7209927b7d3bc0",
+        "side": "left"
+      },
+      {
+        "hash": "0x3122f1ee1984cd5b16e877005055301be6dc1a79c6ea118314c492087cf0b6b2",
+        "side": "left"
+      }
+    ],
+    "root": "0xc35f33ed1ca89162d92ae33a12e1300aa8f01e646855563ef7c4c10068a2c889"
+  },
   "content_sha256": "db44018081b0631fac3a231c216522387c295b5abf584906273677e8e4900d64",
   "how_to_verify": "Keep this receipt. Check it without Memoria with `python receipts.py verify <file>` or `memoria-agent receipt verify <file>`: the content hash, the signatures, the leaf, the Merkle proof and the root on chain.",
   "leaf": {
@@ -8,13 +38,13 @@
       "content_sha256": "db44018081b0631fac3a231c216522387c295b5abf584906273677e8e4900d64",
       "kind": "version",
       "memory_id": "mem-b7ee048f125af81d39c215f7c4186554",
-      "seq": null,
+      "seq": 123,
       "server_signature": "-xptr5rlcl-c00rfmy4dk49nhwee0dyetd6aklhrgn4cl5daol-nufu_ktouvyx2cz5cqp4vlt_viqvg7i4_aw",
       "v": 1,
       "version": 1,
       "wallet_signature": ""
     },
-    "hash": null,
+    "hash": "0x3a8c7529182b916cc084881da7631b414b08b29c42ed0233e9356da2e86f4fdb",
     "salt": "0xf0d02feac514ea1cf3104c735677751f4e887ac3c6468d78345730649eef1375"
   },
   "memory_id": "mem-b7ee048f125af81d39c215f7c4186554",
@@ -27,8 +57,8 @@
     "signed_by": "persidian/main"
   },
   "signed_content": "memoria-memory-v1|{\"account\":\"persidian\",\"agent_id\":\"main\",\"confidence\":\"high\",\"created_at\":\"2026-12-23T03:06:50+00:00\",\"id\":\"mem-b7ee048f125af81d39c215f7c4186554\",\"note\":\"Senior title can move in this cycle; cash cannot move without the metrics and VP sign-off.\",\"project\":\"mettle-memoria\",\"reason\":\"Dana's honest-picture summary of what is winnable now versus later.\",\"source\":\"mettle-memoria demo debrief (synthetic)\",\"topic\":\"counterparts/dana-whitfield--meridianlabs\",\"updated_at\":null,\"updated_by\":null}",
-  "status": "waiting_for_batch",
-  "status_detail": "Recorded. It goes into the next hourly batch (built a few minutes past each hour, UTC); call get_receipt after that for its proof.",
+  "status": "anchored",
+  "status_detail": "On chain: the batch's Merkle root is posted in the transaction below.",
   "type": "memoria-receipt",
   "version": 1,
   "wallet_signature": null
