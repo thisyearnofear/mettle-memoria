@@ -31,10 +31,25 @@ memoria-agent receipt verify evidence/receipts/mem-xxxxxxxx.json
 
 ## Quickstart
 
+**No key? You can run the entire demo offline first** — the mock backend
+(`MEMORIA_BACKEND=mock`) is a file-backed stand-in that exercises the real
+code paths (subprocess saves, fresh-process recall, A/B battery) with no
+account, no key and no network. It is honestly labeled: mock memories are
+unsigned and are *preview only, never evidence*.
+
 ```bash
 git clone https://github.com/thisyearnofear/mettle-memoria.git && cd mettle-memoria
 uv venv && uv pip install -e ".[dev]"
 
+# zero-key preview: the quantified A/B measurement, offline
+MEMORIA_BACKEND=mock .venv/bin/python -m mettle_memoria.demo_battery --save-first
+# or the whole offline test suite:
+MEMORIA_BACKEND=mock .venv/bin/python -m pytest tests/test_battery_mock.py -v
+```
+
+Then with a real key — signed memories and verifiable receipts:
+
+```bash
 # 1. Get a Memoria API key: sign up at https://www.memoriaagent.site
 export MEMORIA_API_KEY=mem_...
 export MEMORIA_URL=https://www.memoriaagent.site   # default
@@ -74,6 +89,45 @@ tools = memory.tools()   # memoria_save, memoria_recall, memoria_receipt
 
 `src/mettle_memoria/memoria_client.py` underneath is a thin async wrapper over the official `mcp` Python client, speaking streamable HTTP to `https://www.memoriaagent.site/mcp` with a bearer key. The demo graphs in `src/mettle_memoria/graphs.py` show both nodes calling the sync facade directly and how receipts are collected per save.
 
+## What memory is worth — measured, not asserted
+
+`python -m mettle_memoria.demo_battery` runs a fixed six-question battery
+about the Dana scenario twice: once with memory on, once against an empty
+memory, each question in a fresh OS process. Grading is deterministic and
+the coach's answer template contains **no hardcoded facts** — a pass means
+the fact was recalled from memory or it does not count.
+
+| arm | correct | unknown | memories recalled |
+|---|---|---|---|
+| memory ON | 6/6 | 0/6 | 29 |
+| memory OFF | 0/6 | 6/6 | 0 |
+
+Numbers above are the zero-key mock run you can reproduce offline in one
+command — mock memories are deliberately unsigned, so the column that
+matters there is correct/unknown. The live-backend run (same code, same
+grading, `MEMORIA_BACKEND=live`) additionally counts how many recalled
+memories are signature-verified; its results land in
+`evidence/battery-results.json`.
+
+The re-briefing cost memory avoids per session: **~219 tokens (162 words) of
+user input, 1 user turn, 6 re-extracted facts** — every session, forever.
+Without memory the agent either starts cold (0/6 correct) or the user pays
+that cost again.
+
+## Cross-tool portability
+
+Memories here are written by *this repo's* Python client over streamable-HTTP
+MCP. `python -m mettle_memoria.cross_tool` recalls them through the official
+`memoria-agent` npm CLI's **stdio** MCP server — TypeScript, different
+transport, different runtime, exactly as Claude Code/Cursor consume it.
+Signed memory is portable across tools, not just across processes of one
+client. Evidence: `evidence/cross-tool-recall.json`.
+
+Integrator gotcha documented along the way: at zero balance the stdio proxy
+returns the insufficient-balance error as a plain text content block rather
+than a tool error, so JSON-parsing clients see an *empty memory set* where a
+strict client raises. Treat empty recall as a soft failure, not ground truth.
+
 ## Verified evidence
 
 The `evidence/` directory is the proof chain, committed rather than described:
@@ -108,7 +162,11 @@ unaffected.
 | `src/mettle_memoria/session_debrief.py` | session 1 CLI |
 | `src/mettle_memoria/session_coach.py` | session 2 CLI |
 | `src/mettle_memoria/vendor/receipts.py` | offline receipt verifier, vendored MIT from Memoria upstream |
-| `tests/test_cross_run.py` | two-process memory round-trip + offline receipt verification |
+| `src/mettle_memoria/local_store.py` | file-backed mock backend — zero-key preview, honestly labeled |
+| `src/mettle_memoria/demo_battery.py` | the quantified A/B measurement (memory on vs off) |
+| `src/mettle_memoria/cross_tool.py` | cross-tool recall proof via the official TypeScript stdio server |
+| `tests/test_cross_run.py` | two-process memory round-trip + offline receipt verification (live) |
+| `tests/test_battery_mock.py` | offline A/B battery test — no key, no network |
 | `evidence/` | committed receipts, recall records, verification transcripts |
 
 ## License

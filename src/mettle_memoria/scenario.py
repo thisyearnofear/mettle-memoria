@@ -64,3 +64,43 @@ COACH_QUESTION = (
     "My salary review with Dana is tomorrow. What should I watch for, "
     "and what did we agree last time?"
 )
+
+# The measured question battery — the quantified A/B evidence.
+#
+# Each question probes one fact that exists ONLY in the signed memories saved
+# from the debrief. `must_include` tokens are graded case-insensitively
+# against the coach's answer; an answer passes only if the fact was actually
+# recalled from memory — the coach template contains no hardcoded facts, so
+# nothing passes by construction.
+BATTERY = [
+    {
+        "id": "rubric",
+        "question": "What did Dana promise to send me, and by when?",
+        "must_include": ["rubric", "friday"],
+    },
+    {
+        "id": "deliverable",
+        "question": "What do I need to give Dana before the cash ask can progress?",
+        "must_include": ["metrics"],
+    },
+    {
+        "id": "signoff",
+        "question": "Who has to sign off on above-band compensation, and when does the cycle close?",
+        "must_include": ["vp", "15th"],
+    },
+    {
+        "id": "scrutiny",
+        "question": "What scrutiny should I expect on any exception this cycle?",
+        "must_include": ["complaint"],
+    },
+    {
+        "id": "winnable",
+        "question": "What can actually move in this cycle?",
+        "must_include": ["title"],
+    },
+    {
+        "id": "consequence",
+        "question": "What happens if I don't get Dana the March metrics?",
+        "must_include": ["vp"],
+    },
+]

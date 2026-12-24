@@ -78,11 +78,10 @@ class CoachState(TypedDict, total=False):
 
 def build_coach_graph(memory: MemoriaMemory):
     def recall(state: CoachState) -> dict:
-        found = memory.recall_sync(
-            f"What do we know about {scenario.COUNTERPART} — commitments, "
-            "assumptions and constraints?",
-            limit=10,
-        )
+        # retrieval is question-driven: the coach searches signed memory for
+        # what the user actually asked, not a fixed summary query — so the
+        # answer is grounded in the memories relevant to this question.
+        found = memory.recall_sync(state["question"], limit=10)
         return {"recalled": found}
 
     def answer(state: CoachState) -> dict:
@@ -119,19 +118,17 @@ def _template_answer(question: str, memories: list[dict]) -> str:
             "counterpart — treat everything here as a first meeting."
         )
     lines = [
-        f"Before tomorrow's review, here is what my signed memory holds about "
-        f"{scenario.COUNTERPART} ({len(usable)} memories, signature-checked):",
+        f"Here is what my signed memory holds that bears on your question "
+        f"({len(usable)} memories, signature-checked):",
         "",
     ]
     for m in usable:
         verification = m.get("verification", "unknown")
         lines.append(f"- [{verification}] {m['note']}")
-    lines += [
-        "",
-        "Watch for: the metrics deliverable is yours to close first — without "
-        "it the cash ask cannot reach the VP. The rubric is owed to you by "
-        "Friday; hold Dana to it in writing.",
-    ]
+    # NOTE: the answer is deliberately ONLY what memory grounds. No hardcoded
+    # coaching filler — the A/B battery in demo_battery.py grades these
+    # answers, and anything memorised by the template rather than recalled
+    # from Memoria would make the measurement meaningless.
     return "\n".join(lines)
 
 

@@ -18,13 +18,13 @@ from pathlib import Path
 
 from . import scenario
 from .graphs import build_debrief_graph
-from .memoria_langchain import MemoriaMemory
+from .local_store import open_memory
 
 PROJECT = "mettle-memoria"
 
 
 def run(evidence_dir: Path) -> dict:
-    memory = MemoriaMemory(project=PROJECT)
+    memory = open_memory(project=PROJECT)
     graph = build_debrief_graph(memory)
     result = graph.invoke({"transcript": scenario.DEBRIEF_TRANSCRIPT})
 

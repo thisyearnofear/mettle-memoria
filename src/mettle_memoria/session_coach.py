@@ -17,22 +17,24 @@ from pathlib import Path
 
 from . import scenario
 from .graphs import build_coach_graph
-from .memoria_langchain import MemoriaMemory
+from .local_store import open_memory
 
 PROJECT = "mettle-memoria"
 
 
-def run(evidence_dir: Path) -> dict:
-    memory = MemoriaMemory(project=PROJECT)
+def run(evidence_dir: Path, question: str | None = None) -> dict:
+    memory = open_memory(project=PROJECT)
     graph = build_coach_graph(memory)
-    result = graph.invoke({"question": scenario.COACH_QUESTION})
+    question = question or scenario.COACH_QUESTION
+    result = graph.invoke({"question": question})
 
     evidence_dir.mkdir(parents=True, exist_ok=True)
     record = {
         "session": "coach",
-        "question": scenario.COACH_QUESTION,
+        "question": question,
         "recalled_count": len(result.get("recalled", [])),
         "recalled": result.get("recalled", []),
+        "answer": result.get("answer", ""),
         "llm_used": result.get("llm", False),
     }
     (evidence_dir / "session2-recall.json").write_text(
@@ -44,11 +46,12 @@ def run(evidence_dir: Path) -> dict:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--evidence", default="evidence", help="evidence directory")
+    parser.add_argument("--question", default=None, help="override the coach question")
     args = parser.parse_args()
 
     print("[session 2 · coach] fresh process — recalling signed memories from Memoria…")
     try:
-        result = run(Path(args.evidence))
+        result = run(Path(args.evidence), question=args.question)
     except Exception as exc:
         print(f"coach failed: {exc}", file=sys.stderr)
         return 1
